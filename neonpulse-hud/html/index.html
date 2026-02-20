@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonPulse HUD</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="hud-container" class="hidden">
+        <!-- Status Bars -->
+        <div id="status-bars">
+            <div class="status-bar" id="health-bar">
+                <div class="bar-icon">❤</div>
+                <div class="bar-track">
+                    <div class="bar-fill health-fill" id="health-fill"></div>
+                    <div class="bar-glow health-glow"></div>
+                </div>
+                <span class="bar-value" id="health-value">100</span>
+            </div>
+            <div class="status-bar" id="armor-bar">
+                <div class="bar-icon">🛡</div>
+                <div class="bar-track">
+                    <div class="bar-fill armor-fill" id="armor-fill"></div>
+                    <div class="bar-glow armor-glow"></div>
+                </div>
+                <span class="bar-value" id="armor-value">0</span>
+            </div>
+            <div class="status-bar" id="hunger-bar">
+                <div class="bar-icon">🍔</div>
+                <div class="bar-track">
+                    <div class="bar-fill hunger-fill" id="hunger-fill"></div>
+                    <div class="bar-glow hunger-glow"></div>
+                </div>
+                <span class="bar-value" id="hunger-value">100</span>
+            </div>
+            <div class="status-bar" id="thirst-bar">
+                <div class="bar-icon">💧</div>
+                <div class="bar-track">
+                    <div class="bar-fill thirst-fill" id="thirst-fill"></div>
+                    <div class="bar-glow thirst-glow"></div>
+                </div>
+                <span class="bar-value" id="thirst-value">100</span>
+            </div>
+            <div class="status-bar" id="stress-bar">
+                <div class="bar-icon">⚡</div>
+                <div class="bar-track">
+                    <div class="bar-fill stress-fill" id="stress-fill"></div>
+                    <div class="bar-glow stress-glow"></div>
+                </div>
+                <span class="bar-value" id="stress-value">0</span>
+            </div>
+            <div class="status-bar" id="oxygen-bar" style="display:none;">
+                <div class="bar-icon">🫁</div>
+                <div class="bar-track">
+                    <div class="bar-fill oxygen-fill" id="oxygen-fill"></div>
+                    <div class="bar-glow oxygen-glow"></div>
+                </div>
+                <span class="bar-value" id="oxygen-value">100</span>
+            </div>
+        </div>
+
+        <!-- Voice Indicator -->
+        <div id="voice-indicator">
+            <div class="voice-dot" id="voice-1"></div>
+            <div class="voice-dot" id="voice-2"></div>
+            <div class="voice-dot" id="voice-3"></div>
+        </div>
+
+        <!-- Money Display -->
+        <div id="money-display">
+            <div class="money-item cash">
+                <span class="money-icon">💵</span>
+                <span class="money-amount" id="cash-amount">$0</span>
+            </div>
+            <div class="money-item bank">
+                <span class="money-icon">🏦</span>
+                <span class="money-amount" id="bank-amount">$0</span>
+            </div>
+        </div>
+
+        <!-- Speedometer (vehicle only) -->
+        <div id="speedometer" class="hidden">
+            <div class="speed-ring">
+                <svg viewBox="0 0 120 120">
+                    <circle class="speed-track" cx="60" cy="60" r="52" />
+                    <circle class="speed-progress" id="speed-arc" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="speed-info">
+                    <div class="speed-number" id="speed-value">0</div>
+                    <div class="speed-unit" id="speed-unit">KMH</div>
+                </div>
+            </div>
+            <div class="vehicle-stats">
+                <div class="v-stat">
+                    <span class="v-label">FUEL</span>
+                    <div class="v-bar-track"><div class="v-bar-fill fuel-fill" id="fuel-fill"></div></div>
+                </div>
+                <div class="v-stat">
+                    <span class="v-label">GEAR</span>
+                    <span class="v-value" id="gear-value">N</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
